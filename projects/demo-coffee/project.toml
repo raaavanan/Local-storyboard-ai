@@ -1,0 +1,4 @@
+# Per-project overrides (same keys as repo config.toml)
+# [render]
+# width = 1344
+# height = 768

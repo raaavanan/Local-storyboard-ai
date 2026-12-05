@@ -1,0 +1,8 @@
+.logs/
+projects/*/panels/
+projects/*/out/
+projects/*/shots.json
+projects/*/shotlist.md
+.venv/
+__pycache__/
+*.pyc

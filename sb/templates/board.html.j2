@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ title }} — storyboard</title>
+<style>{{ style_css }}</style>
+</head>
+<body>
+
+{% for page in pages %}
+<section class="page">
+  <header class="hdr">
+    <div class="hdr-left">
+      <div class="eyebrow">{{ project }} · storyboard</div>
+      <h1>{{ title }}</h1>
+    </div>
+    <div class="hdr-right">
+      <div>{{ count }} panels</div>
+      <div>runtime ≈ {{ runtime }}</div>
+      <div>panels {{ loop.index }}/{{ pages|length }}</div>
+    </div>
+  </header>
+
+  <div class="grid">
+  {% for p in page %}
+    <figure class="panel">
+      {% if p.img %}
+      <img src="{{ p.img }}" alt="{{ p.id }}">
+      {% else %}
+      <div class="missing">not rendered</div>
+      {% endif %}
+      <figcaption>
+        <div class="meta">
+          <span class="sid">{{ p.id }}</span>
+          <span>{{ p.timecode }}</span>
+          <span>{{ p.duration }}s</span>
+          <span>{{ p.size }} · {{ p.angle }} · {{ p.lens }}</span>
+          {% if p.movement and p.movement != 'static' %}<span>{{ p.movement }}</span>{% endif %}
+        </div>
+        <p class="desc">{{ p.description }}</p>
+        {% if p.dialogue %}<p class="dlg">{{ p.dialogue }}</p>{% endif %}
+      </figcaption>
+    </figure>
+  {% endfor %}
+  </div>
+</section>
+{% endfor %}
+
+</body>
+</html>

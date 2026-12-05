@@ -1,0 +1,53 @@
+# Storyboard workflow defaults.
+# Override per project with projects/<name>/project.toml (same keys, deep-merged).
+
+[project]
+target_shot_seconds = 4.0   # average screen time per storyboard panel
+max_shots = 80              # safety cap for the breakdown LLM
+
+[llm]
+provider = "tokenharbor"    # tokenharbor | lmstudio
+model = "gpt-5.6-sol"       # must be covered by your Token Harbor plan
+timeout = 240
+
+[llm.tokenharbor]
+base_url = "https://tokenharbor.ai/v1"
+api_key_env = "TOKENHARBOR_API_KEY"
+
+[llm.lmstudio]
+base_url = "http://127.0.0.1:1234/v1"
+model = "thinkingmachines/inkling-2-mini"
+timeout = 1200             # 18 GB model partly on CPU: expect ~5 tok/s
+
+[comfy]
+dir = "~/Tools/ComfyUI"
+host = "127.0.0.1"
+port = 8188
+start_timeout = 300         # seconds to wait for the server after start
+# Pinned memory / async offload crash on ROCm gfx1201, so they are off by default.
+args = ["--disable-pinned-memory", "--disable-async-offload", "--cache-classic"]
+
+[render]
+backend = "comfy"
+width = 1344                # SDXL-friendly bucket, ~16:9
+height = 768
+checkpoint = "sd_xl_base_1.0_0.9vae.safetensors"
+style_lora = "lineart_LineAniRedmondV2.safetensors"
+style_lora_strength = 0.85
+lightning = true
+lightning_lora = "sdxl_lightning_4step_lora.safetensors"
+steps = 6                   # 6 for Lightning, 28+ without
+cfg = 2.0                   # 2.0 for Lightning, 6.0+ without
+sampler = "dpmpp_sde"
+scheduler = "karras"
+seed = 0                    # 0 = random per shot (stored in sidecar)
+variants = 1
+timeout = 600               # per-panel generation timeout
+
+[render.style]
+positive = """graphic-novel storyboard panel, ink line art, bold clean outlines, flat muted color fills, subtle halftone shading, cinematic composition, dramatic lighting, high contrast, no text, no lettering"""
+negative = """photograph, photorealistic, 3d render, cgi, blurry, low contrast, oversaturated, extra fingers, deformed hands, text, watermark, signature, speech bubble, caption box, frame border, multiple panels, collage, duplicate person, two of the same person, cloned face, twins"""
+
+[sheet]
+paper = "A4 landscape"
+panels_per_page = 4
