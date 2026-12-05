@@ -159,7 +159,9 @@ def cmd_doctor(args) -> None:
     print("storyboard doctor")
     line("comfy dir", (comfy_dir / "main.py").exists(), str(comfy_dir))
     line("comfy venv", (comfy_dir / ".venv/bin/python").exists())
-    line("comfy server", comfy.is_up(cfg), comfy.base_url(cfg))
+    up = comfy.is_up(cfg)
+    print(f"  {'ok  ' if up else 'off '}  comfy server — {comfy.base_url(cfg)}"
+          + ("" if up else "  (sb serve start)"))
     r = cfg["render"]
     for kind, name in (("checkpoints", r["checkpoint"]),
                        ("loras", r.get("style_lora") or ""),
